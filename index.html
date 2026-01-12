@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Game Bể Cá Đông Đúc</title>
+<title>Game Bắt Tôm Cua Cá</title>
 
 <style>
 * {
@@ -46,9 +46,9 @@ body {
     background: linear-gradient(45deg, #ff6f00, #ffca28);
     color: white;
     border: none;
-    padding: 5px 15px;
+    padding: 6px 16px;
     border-radius: 20px;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: bold;
     cursor: pointer;
     box-shadow: 0 2px 4px rgba(0,0,0,0.2);
@@ -68,7 +68,7 @@ body {
 
 /* ===== POOL (Left) ===== */
 .pool-zone {
-    flex: 1; /* Chiếm phần lớn màn hình */
+    flex: 1; 
     background: linear-gradient(to bottom right, #4fc3f7, #0288d1);
     border: 4px solid #01579b;
     border-radius: 12px;
@@ -77,9 +77,9 @@ body {
     box-shadow: inset 0 0 30px rgba(0,0,0,0.2);
 }
 
-/* ===== RIGHT SIDEBAR (Container) ===== */
+/* ===== RIGHT SIDEBAR ===== */
 .right-sidebar {
-    width: 140px; /* Cố định chiều rộng cột bên phải */
+    width: 140px; 
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -87,13 +87,13 @@ body {
     gap: 10px;
 }
 
-/* ===== BASKET CIRCLE (Drop Target) ===== */
+/* ===== BASKET CIRCLE ===== */
 .basket-circle {
-    width: 120px;
-    height: 120px;
+    width: 130px; /* To hơn chút */
+    height: 130px;
     background: rgba(255, 255, 255, 0.9);
-    border: 5px dashed #ff9800;
-    border-radius: 50%; /* HÌNH TRÒN */
+    border: 6px dashed #ff9800;
+    border-radius: 50%; 
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -107,60 +107,57 @@ body {
     background-color: #ffe0b2;
     border-color: #e65100;
     transform: scale(1.1);
-    box-shadow: 0 0 20px #ffcc80;
 }
 
-/* Hiệu ứng đúng/sai */
 .basket-circle.correct-flash { animation: flashGreen 0.4s; border-style: solid; border-color: #4caf50;}
 .basket-circle.wrong-flash { animation: shakeBox 0.4s; border-color: #d32f2f; }
 
-/* Thông tin bên trong vòng tròn */
 .count-display {
-    font-size: 42px;
+    font-size: 48px;
     font-weight: 800;
     color: #e65100;
     line-height: 1;
 }
 
 .icon-display {
-    width: 35px;
-    height: 35px;
+    width: 40px;
+    height: 40px;
     object-fit: contain;
     margin-bottom: -5px;
 }
 
-/* Thông tin text bên dưới vòng tròn */
 .mission-text {
     text-align: center;
-    font-size: 14px;
+    font-size: 15px;
     color: #006064;
-    font-weight: 500;
+    font-weight: 600;
     background: rgba(255,255,255,0.8);
-    padding: 5px 10px;
+    padding: 6px 12px;
     border-radius: 10px;
 }
 
-/* ===== ANIMAL ITEMS ===== */
+/* ===== ANIMAL ITEMS (ĐÃ TĂNG KÍCH THƯỚC) ===== */
 .animal {
-    width: 40px; /* Nhỏ hơn để chứa được nhiều */
-    height: 40px;
+    width: 65px;  /* Tăng từ 40px -> 65px */
+    height: 65px;
     position: absolute;
     cursor: grab;
     transition: transform 0.2s;
-    filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.3));
+    filter: drop-shadow(2px 2px 3px rgba(0,0,0,0.25));
     touch-action: none;
 }
 
-/* Khi chạm vào hoặc di chuột: Nổi lên trên cùng */
+/* Hiệu ứng khi chạm/di chuột */
 .animal:active, .animal:hover {
     z-index: 1000 !important;
+    filter: brightness(1.1) drop-shadow(0 5px 10px rgba(0,0,0,0.3));
 }
 
 .animal.dragging {
     position: fixed; 
     z-index: 9999 !important;
-    width: 60px; /* Phóng to khi đang kéo để dễ nhìn */
-    height: 60px;
+    width: 90px; /* Khi kéo thì phóng cực đại */
+    height: 90px;
     opacity: 0.9;
     pointer-events: none; 
     transform: scale(1.1) rotate(0deg) !important;
@@ -189,7 +186,7 @@ body {
 /* ===== RESPONSIVE ===== */
 @media (max-width: 600px) {
     .game-container {
-        flex-direction: column-reverse; /* Đảo giỏ xuống dưới */
+        flex-direction: column-reverse;
         gap: 5px;
         padding: 5px;
     }
@@ -197,22 +194,24 @@ body {
     .right-sidebar {
         width: 100%;
         height: 110px;
-        flex-direction: row; /* Xếp ngang trên mobile */
+        flex-direction: row;
         justify-content: space-evenly;
         background: rgba(255,255,255,0.5);
         border-radius: 15px;
     }
 
     .basket-circle {
-        width: 90px;
-        height: 90px;
-        border-width: 4px;
+        width: 100px;
+        height: 100px;
+        border-width: 5px;
     }
 
-    .count-display { font-size: 32px; }
-    .icon-display { width: 25px; height: 25px; }
+    .count-display { font-size: 36px; }
+    .icon-display { width: 30px; height: 30px; }
 
-    .animal { width: 35px; height: 35px; } /* Nhỏ hơn nữa trên mobile */
+    /* Kích thước Mobile: Vẫn to, nhưng nhỏ hơn PC chút để đỡ chật */
+    .animal { width: 55px; height: 55px; } 
+    .animal.dragging { width: 80px; height: 80px; }
 }
 </style>
 </head>
@@ -220,20 +219,17 @@ body {
 <body>
 
 <div class="header">
-    <h1>🦀 Bắt Cua Cá</h1>
+    <h1>🦀 Bắt Tôm Cua Cá</h1>
     <button class="btn-reset" onclick="initGame()">🔄 Chơi Lại</button>
 </div>
 
 <div class="game-container">
-    <!-- Vùng Bể Cá (Nhiều con vật) -->
+    <!-- Vùng Bể Cá -->
     <div class="pool-zone" id="pool"></div>
 
-    <!-- Vùng Sidebar Chứa Giỏ Tròn -->
+    <!-- Vùng Giỏ Tròn -->
     <div class="right-sidebar">
-        <!-- Vùng Text hướng dẫn -->
         <div class="mission-text" id="mission-desc">...</div>
-
-        <!-- Giỏ Tròn -->
         <div class="basket-circle" id="basket">
             <img src="" class="icon-display" id="basket-icon">
             <div class="count-display" id="basket-count">0</div>
@@ -242,6 +238,7 @@ body {
 </div>
 
 <script>
+/* CHỈ GIỮ 3 LOẠI */
 const animalsData = [
     { type: "tom", name: "Tôm", img: "https://img.icons8.com/?size=100&id=rm2ULHn0Cvt9&format=png&color=000000" },
     { type: "cua", name: "Cua", img: "https://img.icons8.com/?size=100&id=s0h6NKLkxJYl&format=png&color=000000" },
@@ -261,10 +258,8 @@ let originalProps = {};
 function initGame() {
     poolZone.innerHTML = "";
     
-    // 1. Tạo nhiệm vụ
     const randomAnimal = animalsData[Math.floor(Math.random() * animalsData.length)];
-    // Random số lượng cần tìm (5 đến 8 con)
-    const targetCount = Math.floor(Math.random() * 4) + 5; 
+    const targetCount = Math.floor(Math.random() * 4) + 4; // Tìm 4-7 con
     
     currentMission = {
         type: randomAnimal.type,
@@ -276,25 +271,22 @@ function initGame() {
     updateUI();
     basketIconEl.src = randomAnimal.img;
 
-    // 2. Tạo danh sách con vật (SỐ LƯỢNG LỚN)
     let poolList = [];
     
-    // Thêm con ĐÚNG (target + 3 con dư)
-    for (let i = 0; i < targetCount + 3; i++) {
+    // Thêm con ĐÚNG (target + vài con dư)
+    for (let i = 0; i < targetCount + 2; i++) {
         poolList.push(randomAnimal);
     }
 
-    // Thêm con SAI (khoảng 70-80 con để dày đặc)
+    // Thêm con SAI (Giảm số lượng 1 chút vì icon to hơn, khoảng 45 con gây nhiễu)
     const otherAnimals = animalsData.filter(a => a.type !== currentMission.type);
-    for (let i = 0; i < 75; i++) {
+    for (let i = 0; i < 45; i++) {
         const randomOther = otherAnimals[Math.floor(Math.random() * otherAnimals.length)];
         poolList.push(randomOther);
     }
 
-    // Xáo trộn
     poolList.sort(() => Math.random() - 0.5);
 
-    // 3. Render
     poolList.forEach((data, index) => {
         const img = document.createElement("img");
         img.src = data.img;
@@ -302,30 +294,29 @@ function initGame() {
         img.dataset.type = data.type;
         img.id = "anim-" + index;
         
-        // Random vị trí (tránh mép 0% và 100%)
-        const rTop = Math.floor(Math.random() * 90) + 2; 
-        const rLeft = Math.floor(Math.random() * 90) + 2;
+        // Random vị trí (tránh mép)
+        // Vì icon to nên giới hạn random hẹp lại chút (đến 85%) để không bị lòi ra ngoài
+        const rTop = Math.floor(Math.random() * 85) + 2; 
+        const rLeft = Math.floor(Math.random() * 85) + 2;
         const rRot = Math.floor(Math.random() * 360);
         
         img.style.top = rTop + "%";
         img.style.left = rLeft + "%";
         img.style.transform = `rotate(${rRot}deg)`;
-        // Z-index ngẫu nhiên để xen kẽ
         img.style.zIndex = Math.floor(Math.random() * 50);
 
-        // Events PC
+        // PC Events
         img.draggable = true;
         img.addEventListener("dragstart", e => {
             e.dataTransfer.setData("type", data.type);
             e.dataTransfer.setData("id", img.id);
-            // Lưu style cũ
             img.dataset.oldTop = img.style.top;
             img.dataset.oldLeft = img.style.left;
             setTimeout(() => img.style.opacity = "0", 0);
         });
         img.addEventListener("dragend", () => img.style.opacity = "1");
 
-        // Events Mobile
+        // Mobile Events
         addTouchLogic(img);
 
         poolZone.appendChild(img);
@@ -337,7 +328,7 @@ function updateUI() {
     if (remaining <= 0) {
         basketCountEl.innerText = "OK";
         basketCountEl.style.color = "green";
-        missionDescEl.innerText = "Hoàn thành!";
+        missionDescEl.innerText = "Xong!";
     } else {
         basketCountEl.innerText = remaining;
         basketCountEl.style.color = "#e65100";
@@ -365,7 +356,6 @@ function addTouchLogic(el) {
         const touch = e.touches[0];
         currentDraggedElement = el;
         
-        // Lưu vị trí gốc
         originalProps = {
             top: el.style.top,
             left: el.style.left,
@@ -404,8 +394,9 @@ function addTouchLogic(el) {
 }
 
 function updatePos(x, y, el) {
-    el.style.left = (x - 30) + 'px'; // 30 = nửa width lúc dragging
-    el.style.top = (y - 30) + 'px';
+    // Offset là một nửa kích thước của icon khi đang drag (90px / 2 = 45px)
+    el.style.left = (x - 45) + 'px'; 
+    el.style.top = (y - 45) + 'px';
 }
 
 function returnToPool(el) {
@@ -414,7 +405,7 @@ function returnToPool(el) {
     el.style.left = originalProps.left;
     el.style.top = originalProps.top;
     el.style.transform = originalProps.transform;
-    el.style.zIndex = Math.floor(Math.random() * 50); // Reset z-index
+    el.style.zIndex = Math.floor(Math.random() * 50); 
 }
 
 /* ===== LOGIC CHECK ===== */
@@ -425,7 +416,6 @@ function checkResult(el, type) {
     }
 
     if (type === currentMission.type) {
-        // Đúng
         basketZone.classList.add("correct-flash");
         setTimeout(() => basketZone.classList.remove("correct-flash"), 400);
         el.remove();
@@ -433,17 +423,14 @@ function checkResult(el, type) {
         updateUI();
         
         if(currentMission.current >= currentMission.target) {
-            setTimeout(() => alert("🎉 Thắng rồi!"), 200);
+            setTimeout(() => alert("🎉 Xuất sắc! Bạn đã thắng."), 200);
         }
     } else {
-        // Sai
         basketZone.classList.add("wrong-flash");
         setTimeout(() => basketZone.classList.remove("wrong-flash"), 400);
         
-        // Mobile: Trả về
         if(el.classList.contains('dragging')) returnToPool(el);
         
-        // Hiệu ứng rung
         el.style.animation = "shakeAnimal 0.4s";
         setTimeout(() => el.style.animation = "", 400);
     }
